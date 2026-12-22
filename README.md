@@ -1,8 +1,8 @@
 1. Download the zip file
 
 2. edit env
-Database connection
-Email SMTP settings
+- Database connection
+- Email SMTP settings
 
 3. 
 - cd laratraining5-master
