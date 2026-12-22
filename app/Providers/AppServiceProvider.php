@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
+use Inertia\Inertia;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -46,5 +47,17 @@ class AppServiceProvider extends ServiceProvider
                 ->uncompromised()
             : null,
         );
+
+        Inertia::share([
+            'auth' => function () {
+                return [
+                    'user' => auth()->check() ? [
+                        'id' => auth()->user()->id,
+                        'name' => auth()->user()->name,
+                        'role' => auth()->user()->role->value, // Pass the user's role
+                    ] : null,
+                ];
+            },
+        ]);
     }
 }
