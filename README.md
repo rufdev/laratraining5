@@ -5,11 +5,11 @@ Database connection
 Email SMTP settings
 
 3. 
-cd laratraining5-master
-composer install
-npm install
-php artisan key:generate
-php artisan migrate
+- cd laratraining5-master
+- composer install
+- npm install
+- php artisan key:generate
+- php artisan migrate
 
 4. run the dev server
 composer run dev
