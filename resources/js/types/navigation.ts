@@ -6,9 +6,12 @@ export type BreadcrumbItem = {
     href: NonNullable<InertiaLinkProps['href']>;
 };
 
+export type UserRole = 'super_admin' | 'inventory_manager' | 'inventory_user';
+
 export type NavItem = {
     title: string;
     href: NonNullable<InertiaLinkProps['href']>;
     icon?: LucideIcon;
     isActive?: boolean;
+    roles?: UserRole[];
 };

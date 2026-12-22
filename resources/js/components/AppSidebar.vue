@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Link } from '@inertiajs/vue3';
-import { BookOpen, FolderGit2, LayoutGrid } from '@lucide/vue';
+import { Link, usePage } from '@inertiajs/vue3';
+import { BookOpen, FolderGit2, LayoutGrid,ChartBarStacked, Laptop, MapPinHouse, Factory } from '@lucide/vue';
 import AppLogo from '@/components/AppLogo.vue';
 import NavFooter from '@/components/NavFooter.vue';
 import NavMain from '@/components/NavMain.vue';
@@ -15,13 +15,43 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
+import { index as manufacturers } from '@/routes/manufacturers';
+import { index as categories } from '@/routes/categories';
+import { index as locations } from '@/routes/locations';
+import { index as assets } from '@/routes/assets';
 import type { NavItem } from '@/types';
+import { computed } from 'vue';
 
 const mainNavItems: NavItem[] = [
     {
         title: 'Dashboard',
         href: dashboard(),
         icon: LayoutGrid,
+        roles: ['super_admin','inventory_manager','inventory_user'],
+    },
+    {
+        title: 'Asset',
+        href: assets(),
+        icon: Laptop,
+        roles: ['super_admin','inventory_user'],
+    },
+    {
+        title: 'Category',
+        href: categories(),
+        icon: ChartBarStacked,
+        roles: ['super_admin'],
+    },
+    {
+        title: 'Location',
+        href: locations(),
+        icon: MapPinHouse,
+        roles: ['super_admin','inventory_manager'],
+    },
+    {
+        title: 'Manufacturer',
+        href: manufacturers(),
+        icon: Factory,
+        roles: ['super_admin','inventory_manager'],
     },
 ];
 
@@ -37,6 +67,19 @@ const footerNavItems: NavItem[] = [
         icon: BookOpen,
     },
 ];
+
+const page= usePage();
+const userRole = computed(() => page.props.auth?.user?.role ?? null);
+
+const filteredNavItems = computed(() => {
+    const role = userRole.value;
+    return mainNavItems.filter((item) => {
+        if (!item.roles) {
+            return true; // No roles means it's accessible to everyone
+        }
+        return role !== null && item.roles.includes(role);
+    })
+});
 </script>
 
 <template>
@@ -54,7 +97,7 @@ const footerNavItems: NavItem[] = [
         </SidebarHeader>
 
         <SidebarContent>
-            <NavMain :items="mainNavItems" />
+            <NavMain :items="filteredNavItems" />
         </SidebarContent>
 
         <SidebarFooter>
