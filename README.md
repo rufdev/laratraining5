@@ -10,6 +10,7 @@ Email SMTP settings
 - npm install
 - php artisan key:generate
 - php artisan migrate
+- php artisan migrate:fresh --seed
 
 4. run the dev server
 composer run dev
