@@ -70,7 +70,7 @@ const footerNavItems: NavItem[] = [
 
 const page= usePage();
 const userRole = computed(() => page.props.auth?.user?.role ?? null);
-
+console.log('User Role:', userRole.value); // Log the user role for debugging
 const filteredNavItems = computed(() => {
     const role = userRole.value;
     return mainNavItems.filter((item) => {
